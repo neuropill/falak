@@ -618,6 +618,7 @@ html:not([lang=fr]) .qs-t{font-size:min(26px,6.6vw);line-height:1.6;white-space:
 /* Demander : les extraits de Falak quand il n'y a pas de réponse sûre */
 .ex-s{margin:18px 0;padding:0 0 16px;border-bottom:1px solid var(--trait)}.ex-s:last-of-type{border:0}.ex-s .rk{margin:0 0 2px}.ex-s h2{font-size:21px;line-height:1.25;margin:0 0 6px;text-wrap:balance}.ex-s p{font-size:17.5px;line-height:1.5}.ex-s .ref{font-size:14.5px;margin:0 0 10px}.ex-s .puce{display:inline-flex;align-items:center;min-height:44px}.vq a{flex-wrap:wrap}.vq a small{flex-basis:100%;font-size:13.5px;color:#a9c4d0}.rd .qr-src summary{padding:12px 0}
 .qv .pr-p{flex-wrap:wrap}.qv .pr-p>*{white-space:nowrap}
+.eau .pr-p{flex-wrap:nowrap}.eau .pr-p>*{padding-inline:16px;white-space:nowrap}.eau .pr-p>.vide{flex:0 1 auto}.eau .pr-p>.plein{flex:1 0 auto}.eau-p{display:flex;align-items:center;gap:16px;min-height:48px}.eau-p button{all:unset;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0 22px;border-radius:22px;box-shadow:inset 0 0 0 1.5px var(--turq);font-size:17px;color:#fff}.eau-p button:active{background:#0e3a40}
 </style>
 </head>
 <body>
@@ -4830,7 +4831,7 @@ ROUTES.ablutions=()=>{const su=etat.guides.wudu;return {html:`<section class="pr
 /* ---------- Faire ses ablutions ---------- */
 ROUTES.eau=(mode='1',dep=0)=>{const rythme=mode==='2';return {html:`<div class="pr eau${rythme?' lavabo':''}"><div class="scene3d" id="p-s"><div class="pr-haut"><a class="rond-b" href="#ablutions" aria-label="Quitter">${FERMER}</a><progress id="p-p" max="${EAU.length}" value="0" aria-label="Avancement"></progress></div><div class="eau-n" id="e-n" aria-hidden="true"></div></div><div class="pr-b" id="p-b" aria-live="polite"></div></div>`,apres(){
  document.body.classList.add('histoire');Terre.cache=true;const z=$('#p-s'),C=new Homme(z,{eau:1,pose:'e-debout',ciel:cielActuel()}),R=new Ruisseau(z,C),V=new EauVive(C),H=new Hublot(z,x=>{C.voile=x;x||C.reveiller()}),b=$('#p-b'),cpt=$('#e-n');C.lum={};C.lumV={};
- let k=borne(+dep||0,0,EAU.length-1),fait=0,fini=false,T=[],lave=null,phase=0,veille=null,pause=!rythme,debut=0,passe=0;const P=etat.eau??={r:'calme'};
+ let k=borne(+dep||0,0,EAU.length-1),fait=0,fini=false,T=[],lave=null,phase=0,veille=null,pause=!rythme,debut=0,tours=0;const P=etat.eau??={r:'calme'};
  const attendre=(f,ms)=>T.push(setTimeout(()=>!fini&&f(),ms)),stop=()=>{T.forEach(clearTimeout);T=[]};
  const eveil=async x=>{try{if(x)veille=await navigator.wakeLock?.request('screen');else{veille?.release();veille=null}}catch(e){}};
  const dire=e=>guider([{k:'w:'+e.id,t:e.v},e.dire&&{ar:e.dire[0]}]);
@@ -4839,21 +4840,23 @@ ROUTES.eau=(mode='1',dep=0)=>{const rythme=mode==='2';return {html:`<div class="
  const remplir=u=>{const i=$$('i',cpt)[fait];i?.style.setProperty('--u',u)};
  // le geste : en boucle pour montrer, ou compté quand on lave
  const montrer=()=>{const e=EAU[k];if(!e.n||!mouvement)return;const t0=performance.now(),ms=LAVAGES[e.pose].ms;C.jeu=t=>V.geste(e.pose,(t-t0)/ms%1);C.reveiller()};
- const laver=(ms,fin)=>{const e=EAU[k];if(lave||fait>=e.n)return;const t0=performance.now();lave=1;if(!rythme)H.ouvrir(false);
+ const laver=(ms,fin)=>{const e=EAU[k];if(lave||fait>=e.n)return;const t0=performance.now(),finir=lave=()=>{lave=null;fait++;vibre('MEDIUM');lumieresDe(k,fait/e.n);compteur();fin?.()};if(!rythme)H.ouvrir(false);
   C.jeu=mouvement?t=>V.geste(e.pose,Math.min(1,(t-t0)/ms)):null;C.reveiller();
-  const suivre=()=>{if(fini||!lave)return;const u=(performance.now()-t0)/ms;remplir(Math.min(1,u));if(u<1)return T.push(setTimeout(suivre,40));lave=null;fait++;vibre('MEDIUM');lumieresDe(k,fait/e.n);compteur();fin?.()};suivre()};
+  const suivre=()=>{if(fini||lave!==finir)return;const u=(performance.now()-t0)/ms;remplir(Math.min(1,u));if(u<1)return T.push(setTimeout(suivre,40));finir()};suivre()};
  const frise=()=>rythme?`<div class="eau-f" aria-hidden="true">${EAU.map((e,i)=>`<i class="${i<k?'su':i===k?'ici':''}"></i>`).join('')}</div>`:'';
  const texte=()=>{const e=EAU[k];b.scrollTop=0;
-  if(rythme){const s=EAU[k+1];b.innerHTML=`${frise()}<h1>${e.t}</h1>${e.dire?`<p class="ar centre" lang="ar" dir="rtl">${e.dire[0]}</p><p class="phon centre">${esc(e.dire[1])}</p>`:`<p>${e.n>1?`${e.n} fois`:e.n?'Une seule fois':e.x}</p>`}<p class="petit">${s?'Ensuite : '+s.t.toLowerCase().replace('bismi llâh','Bismi llâh'):'C’est la fin.'}</p><div class="pr-p"><button class="vide" data-act="eauprec"${k?'':' disabled'}>Avant</button><button class="plein" data-act="eaupause">${pause?'Reprendre':'Pause'}</button><button class="vide" data-act="eausuiv">Après</button></div>`;return}
-  b.innerHTML=`<p class="rk">${e.ob?'Demandé dans le Coran':k===0||!e.n?'Avec le cœur et la langue':'Le Prophète ﷺ le faisait'}</p><h1>${e.t}</h1><p>${e.x}</p>${e.dire?`<div class="dire"><p class="ar" lang="ar" dir="rtl">${e.dire[0]}</p><p class="phon">${esc(e.dire[1])}</p><p>${esc(e.dire[2])}</p>${aSon(e.dire[0])?boutonsAr(e.dire[0]):''}</div>`:''}<p class="ref">${esc(e.ref)}</p><div class="pr-p">${k?'<button class="vide" data-act="eauprec">Avant</button>':''}<button class="plein" data-act="eaufaire"></button></div>`;bouton()};
- const bouton=()=>{const e=EAU[k],q=$('[data-act=eaufaire]',b);if(!q)return;const reste=e.n&&fait<e.n;q.disabled=!!lave;q.textContent=lave?'L’eau coule…':reste?(fait?'Encore une fois':'Fais couler l’eau'):k===EAU.length-1?'Terminer':'Continuer'};
- const aller=async()=>{stop();lave=null;fait=0;const n=k,e=EAU[k];$('#p-p').value=k;compteur();lumieresDe(k,0);texte();C.jeu=null;H.montrer(e.id,!rythme||P.grand);if(e.id==='attestation')gerbe(z);dire(e);await C.aller(e.pose,rythme&&P.r==='vif'?800:1150);if(fini||n!==k)return;
+  if(rythme){const s=EAU[k+1];b.innerHTML=`${frise()}<h1>${e.t}</h1>${e.dire?`<p class="ar centre" lang="ar" dir="rtl">${e.dire[0]}</p><p class="phon centre">${esc(e.dire[1])}</p>`:`<p class="eau-p"><span>${e.n>1?`${e.n} fois`:e.n?'Une seule fois':e.x}</span>${e.n>1&&!pause?'<button data-act="eaupasse">Passer</button>':''}</p>`}<p class="petit">${s?'Ensuite : '+s.t.toLowerCase().replace('bismi llâh','Bismi llâh'):'C’est la fin.'}</p><div class="pr-p"><button class="vide" data-act="eauprec"${k?'':' disabled'}>Avant</button><button class="plein" data-act="eaupause">${pause?'Reprendre':'Pause'}</button><button class="vide" data-act="eausuiv">Suivant</button></div>`;return}
+  b.innerHTML=`<p class="rk">${e.ob?'Demandé dans le Coran':k===0||!e.n?'Avec le cœur et la langue':'Le Prophète ﷺ le faisait'}</p><h1>${e.t}</h1><p>${e.x}</p>${e.dire?`<div class="dire"><p class="ar" lang="ar" dir="rtl">${e.dire[0]}</p><p class="phon">${esc(e.dire[1])}</p><p>${esc(e.dire[2])}</p>${aSon(e.dire[0])?boutonsAr(e.dire[0]):''}</div>`:''}<p class="ref">${esc(e.ref)}</p><div class="pr-p">${k?'<button class="vide" data-act="eauprec">Avant</button>':''}<button class="plein" data-act="eaufaire"></button>${e.n?'<button class="vide" data-act="eausuiv">Suivant</button>':''}</div>`;bouton()};
+ const bouton=()=>{const e=EAU[k],q=$('[data-act=eaufaire]',b);if(!q)return;const reste=e.n&&fait<e.n;$('[data-act=eausuiv]',b)?.toggleAttribute('hidden',!reste);q.textContent=lave?'Passer':reste?(fait?'Encore une fois':'Fais couler l’eau'):k===EAU.length-1?'Terminer':'Continuer'};
+ const aller=async()=>{stop();lave=null;fait=0;const n=k,moi=++tours,e=EAU[k];$('#p-p').value=k;compteur();lumieresDe(k,0);texte();C.jeu=null;H.montrer(e.id,!rythme||P.grand);if(e.id==='attestation')gerbe(z);dire(e);await C.aller(e.pose,rythme&&P.r==='vif'?800:1150);if(fini||moi!==tours)return;
   if(!rythme)return montrer();if(pause)return montrer();enchainer(n)};
- const enchainer=n=>{const e=EAU[k],ms=DUREE_EAU[P.r]*(e.n>1?1:1.9);if(!e.n)return attendre(()=>!pause&&k===n&&avancer(),e.ms*(P.r==='vif'?.7:1));const tour=()=>{if(fini||pause||k!==n)return;if(fait>=e.n)return attendre(()=>!pause&&k===n&&avancer(),500);laver(ms,tour)};attendre(tour,900)};
+ const enchainer=n=>{const e=EAU[k],moi=tours,ms=DUREE_EAU[P.r]*(e.n>1?1:1.9);if(!e.n)return attendre(()=>!pause&&k===n&&avancer(),e.ms*(P.r==='vif'?.7:1));const tour=()=>{if(fini||pause||k!==n||moi!==tours)return;if(fait>=e.n)return attendre(()=>!pause&&k===n&&avancer(),500);laver(ms,tour)};attendre(tour,900)};
  const avancer=()=>{if(k>=EAU.length-1)return conclure();k++;aller()};
- const conclure=()=>{stop();H.montrer('');C.jeu=null;eveil(0);taire();$('#p-p').value=EAU.length;cpt.innerHTML='';lumieresDe(EAU.length);R.rayonner();C.aller('e-fin',1900);vibre('HEAVY');const s=Math.round((performance.now()-debut)/1000);if(!etat.guides.wudu)allumer(()=>etat.guides.wudu=Date.now());garder();
+ const conclure=()=>{stop();tours++;lave=null;H.montrer('');C.jeu=null;eveil(0);taire();$('#p-p').value=EAU.length;cpt.innerHTML='';lumieresDe(EAU.length);R.rayonner();C.aller('e-fin',1900);vibre('HEAVY');const s=Math.round((performance.now()-debut)/1000);if(!etat.guides.wudu)allumer(()=>etat.guides.wudu=Date.now());garder();
   b.innerHTML=`<h1>Tu es prêt à prier</h1><p>« Vous aurez le visage, les mains et les pieds lumineux le Jour de la Résurrection grâce à vos ablutions parfaites. »</p><p class="ref">Muslim, n° 246</p>${rythme&&dep==0?`<p class="petit">Durée : ${minSec(s)}.</p>`:''}<div class="pr-p"><a class="vide" href="#raviver-w">Tester ma mémoire</a><a class="plein" href="#prier">Apprendre à prier</a></div>`};
- ACTIONS.eaufaire=()=>{const e=EAU[k];if(e.n&&fait<e.n){laver(LAVAGES[e.pose].ms*.8,()=>{bouton();montrer()});bouton()}else avancer()};
+ // rien n'oblige à attendre : « Passer » finit cette fois tout de suite et lance la suivante, « Suivant » saute le geste entier
+ const passer=()=>{if(!lave)return false;lave();return true};ACTIONS.eaupasse=passer;
+ ACTIONS.eaufaire=()=>{const e=EAU[k];if(passer()&&fait>=e.n)return;if(e.n&&fait<e.n){laver(LAVAGES[e.pose].ms*.8,()=>{bouton();montrer()});bouton()}else avancer()};
  ACTIONS.eauprec=()=>{if(k){k--;aller()}};ACTIONS.eausuiv=()=>avancer();
  ACTIONS.eaupause=()=>{pause=!pause;texte();if(pause){stop();lave=null;taire();C.jeu=null;eveil(0);compteur()}else{eveil(1);C.jeu=null;enchainer(k)}};
  // frotter l'écran, c'est faire couler l'eau : le doigt lave
@@ -6182,7 +6185,9 @@ if(LG!=='fr'){
  const FRV=MODES_V.find(m=>m[0]==='fr');if(FRV)FRV[1]=LANGUES[LG];
 
  /* ---------- Mise en route ---------- */
- window.LANGUE_PRETE=lireLangue(`langue-${LG}.html`).then(async t=>{const d=donneesLangue(t);CORAN_LG=d.coran;Traduire.charge(d);demanderLg(d);
+ // Textes ajoutés après langue-ha.html, déjà notés dans source/ecrans.ha.txt : à retirer d'ici quand ce fichier sera refait
+ const AJOUTS_HA={"Tourne-toi vers la gauche": "Ku juya zuwa hagu", "Tourne-toi vers la droite": "Ku juya zuwa dama", "Montre-moi": "Nuna mini", "Dos droit": "Baya a miƙe", "C'est ça. Comme le « b » français. Un point dessous.": "Haka ne. Kamar «b» ta Hausa. Ɗigo ɗaya a ƙasa."};
+ window.LANGUE_PRETE=lireLangue(`langue-${LG}.html`).then(async t=>{const d=donneesLangue(t);CORAN_LG=d.coran;if(LG==='ha')Object.assign(d.textes,AJOUTS_HA);Traduire.charge(d);demanderLg(d);
   if(CORAN)CORAN.liste.forEach((v,i)=>{if(CORAN_LG[i])v[3]=CORAN_LG[i]});
   parcours(document.body);guet.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
   if($('#vue').firstElementChild&&!$('.attente'))afficher(true)}).catch(e=>{console.error(e);bulle(LG==='ha'?'Ba a samu fassarar Hausa ba. Duba haɗin intanet ɗinka.':'The English texts did not load. Check your connection.')});
