@@ -46,7 +46,7 @@ progress{appearance:none;-webkit-appearance:none;width:100%;height:7px;border:0;
 #barre{position:fixed;inset:auto 0 0;z-index:5;display:flex;justify-content:center;padding:6px 6px calc(6px + var(--b));background:#041317eb;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid #ffffff14}
 #barre a{flex:0 1 112px;display:grid;justify-items:center;gap:2px;padding:6px 0 4px;color:var(--doux);font-size:13px;text-decoration:none;min-height:50px}
 #barre svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}#barre .ba{font:26px/25px "Amiri Quran";height:25px;margin-top:-8px;margin-bottom:8px}
-#barre a[aria-current]{color:var(--clair)}#barre a[aria-current] svg{fill:rgba(53,214,196,.22)}
+#barre a[aria-current]{color:var(--clair)}#barre a[aria-current] svg{fill:rgba(53,214,196,.22)}#barre a[data-tab=explorer] path+path{fill:none}
 body[data-vue=lecon] #barre,body[data-vue=raviver] #barre,body[data-vue=guide] #barre,body[data-vue=ablutions] #barre{display:none}
 
 /* Ciel */
@@ -72,7 +72,7 @@ body[data-vue=lecon] #barre,body[data-vue=raviver] #barre,body[data-vue=guide] #
 /* Coran */
 .cherche{display:flex;align-items:center;gap:10px;background:var(--pan);border-radius:26px;padding:0 18px;margin-bottom:12px}.cherche svg{width:22px;fill:none;stroke:var(--doux);stroke-width:2;stroke-linecap:round;flex:none}.cherche input{flex:1;height:52px;background:none;border:0;outline:0}.cherche:focus-within{outline:3px solid var(--clair)}
 .sourates li>a:not(.trouve){display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;min-height:68px;border-bottom:1px solid var(--trait);color:inherit;text-decoration:none}.sourates b{display:block;font-weight:500;font-size:17px;line-height:1.3}.sourates small{color:var(--doux)}
-.sourates i{position:relative;display:grid;place-items:center;width:34px;height:34px;margin-left:5px;font-style:normal;font-size:14px;isolation:isolate}.sourates i:before,.sourates i:after{content:"";position:absolute;inset:3px;background:#15414a;z-index:-1}.sourates i:after{transform:rotate(45deg)}.sourates i.lue{color:#04191d;font-weight:600}.sourates i.lue:before,.sourates i.lue:after{background:var(--turq)}
+.sourates i{position:relative;display:grid;place-items:center;width:34px;height:34px;margin-left:5px;font-style:normal;font-size:14px;isolation:isolate}.sourates i:before,.sourates i:after{content:"";position:absolute;border-radius:50%}.sourates i:before{inset:0;background:#0d2f38;box-shadow:inset 0 0 0 1.5px #2c6670;z-index:-1}.sourates i:after{width:7px;height:7px;top:1px;right:1px;background:#6fb9c2;box-shadow:0 0 0 2.5px #04141b}.sourates i.lue{color:#04191d;font-weight:600}.sourates i.lue:before{background:var(--turq);box-shadow:none}.sourates i.lue:after{background:#ffdf9d}
 .sourates em{font:24px/1.8 "Amiri Quran"}.sourates .titre{padding:20px 0 6px;color:var(--doux)}.trouve{display:block;padding:12px 0;border-bottom:1px solid var(--trait);color:inherit;text-decoration:none}.trouve small{display:block;color:var(--clair)}
 .titre-s{text-align:center;padding:26px 16px;border-radius:26px;background:var(--cobalt);margin-bottom:10px}.titre-s .ar{font-size:44px;line-height:1.8;margin:0}.titre-s p:last-of-type{margin:0}#aud:not(:empty){margin-top:14px}
 .lecture .ar{font-size:var(--ta,30px)}.titre-s .ar{font-size:44px}.basmala{text-align:center;margin:18px 0}
@@ -91,7 +91,10 @@ article.vs{padding:22px 0 8px;border-bottom:1px solid var(--trait)}.vs.joue{back
 .trace{width:min(100%,360px);aspect-ratio:1;background:var(--pan);border-radius:28px;touch-action:none}#tv{min-height:26px;margin:0;color:var(--clair)}
 .deux{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}.colle{position:sticky;bottom:0;padding:14px 0 calc(14px + var(--b));background:linear-gradient(transparent,var(--fond) 26%)}
 .choix{display:grid;gap:10px;width:100%}.choix button{min-height:58px;padding:10px 18px;border-radius:18px;background:var(--pan);font-size:18px}.choix.ar{grid-template-columns:1fr 1fr;line-height:1.6}.choix.ar button{font:46px/1.9 "Amiri Quran"}.choix button:disabled{opacity:.55}.choix .ok:disabled{background:var(--turq);color:#04191d;opacity:1}.choix .non:disabled{background:#7a2b20;opacity:1}#ver{width:100%}#ver .plein{width:100%}
-.bravo{display:grid;gap:16px;justify-items:center;padding-top:9vh}.bravo svg{width:170px;fill:var(--turq)}.bravo path+path{fill:var(--corail);mix-blend-mode:normal;opacity:.9}
+.bravo{display:grid;gap:16px;justify-items:center;padding-top:9vh}.bravo svg{width:170px;fill:var(--turq)}/* Le fond sonore */
+.fd-on{color:var(--turq);box-shadow:inset 0 0 0 1.5px var(--turq)}.fd-on svg path{animation:fd-o 3.2s ease-in-out infinite alternate}.fd-on svg path+path{animation-delay:-1.6s}@keyframes fd-o{from{transform:translateX(-1px)}to{transform:translateX(1.4px)}}
+.fd-l{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:10px 0 18px}.fd-l button{position:relative;grid-column:span 2;height:104px;border-radius:20px;overflow:hidden;background:#06181d;text-align:left}.fd-l button:nth-child(-n+2){grid-column:span 3;height:122px}.fd-l .ph,.fd-l img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.fd-l button:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#04141bd9);border-radius:inherit}.fd-l b{position:absolute;inset:auto 12px 10px;z-index:1;color:#fff;font-weight:600}.fd-l [aria-pressed=true]:after{box-shadow:inset 0 0 0 3px var(--turq)}.fd input[type=range]{width:100%;height:34px;accent-color:var(--turq)}.fd details{margin-top:12px}.fd summary{min-height:44px;display:flex;align-items:center;font-weight:500;text-decoration:underline;text-underline-offset:4px}.fd details p{margin:0 0 10px}
+.bravo path+path{fill:none;stroke:#ffdf9d;stroke-width:3.5;stroke-linecap:round}
 
 /* Prière */
 .guide{padding-top:0;padding-bottom:0}#corpsp{width:100%;max-height:36vh;margin-bottom:6px}.sil{height:min(36vh,300px);margin:auto}.sil .on{fill:var(--turq)}#g-r{color:var(--doux);margin:0 0 8px}#g-t h2{margin:20px 0 8px}
@@ -619,6 +622,10 @@ html:not([lang=fr]) .qs-t{font-size:min(26px,6.6vw);line-height:1.6;white-space:
 .ex-s{margin:18px 0;padding:0 0 16px;border-bottom:1px solid var(--trait)}.ex-s:last-of-type{border:0}.ex-s .rk{margin:0 0 2px}.ex-s h2{font-size:21px;line-height:1.25;margin:0 0 6px;text-wrap:balance}.ex-s p{font-size:17.5px;line-height:1.5}.ex-s .ref{font-size:14.5px;margin:0 0 10px}.ex-s .puce{display:inline-flex;align-items:center;min-height:44px}.vq a{flex-wrap:wrap}.vq a small{flex-basis:100%;font-size:13.5px;color:#a9c4d0}.rd .qr-src summary{padding:12px 0}
 .qv .pr-p{flex-wrap:wrap}.qv .pr-p>*{white-space:nowrap}
 .eau .pr-p{flex-wrap:nowrap}.eau .pr-p>*{padding-inline:16px;white-space:nowrap}.eau .pr-p>.vide{flex:0 1 auto}.eau .pr-p>.plein{flex:1 0 auto}.eau-p{display:flex;align-items:center;gap:16px;min-height:48px}.eau-p button{all:unset;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0 22px;border-radius:22px;box-shadow:inset 0 0 0 1.5px var(--turq);font-size:17px;color:#fff}.eau-p button:active{background:#0e3a40}
+/* Une rangée de plus en haut de l'accueil : le nom de la ville cède la place, jamais les boutons */
+.ciel-h{gap:7px}.ciel-h .paire{gap:6px;flex:none}.ciel-h .lieu-m{flex:0 1 auto;gap:6px}.ciel-h .lieu-m .puce:first-child{min-width:0;flex:0 1 auto;padding-inline:12px}.ciel-h .lieu-m .puce:first-child span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ciel-h .puce svg,.ciel-h .lieu-m .mt{flex:none}
+@media(max-width:380px){.ciel-h .rond-b{width:42px;height:42px}.ciel-h .paire{gap:4px}.ciel-h .lieu-m .mt svg{display:none}.ciel-h .lieu-m .mt{padding:0 10px}.cag-b .plein,.cag-b .vide{padding-inline:12px}}
+.cag-b .plein{flex:1 0 auto}
 </style>
 </head>
 <body>
@@ -628,7 +635,7 @@ html:not([lang=fr]) .qs-t{font-size:min(26px,6.6vw);line-height:1.6;white-space:
   <a href="#ciel" data-tab="ciel"><svg viewBox="0 0 24 24"><path d="M3 17h18M6.5 17a5.5 5.5 0 0 1 11 0M12 5v3M4.6 9.6l1.9 1.6M19.4 9.6l-1.9 1.6M8 20.5h8"/></svg>Prière</a>
   <a href="#coran" data-tab="coran"><svg viewBox="0 0 24 24"><path d="M12 6.5C9.5 4.6 6.5 4.3 3.5 4.5v13c3-.2 6 .1 8.5 2 2.5-1.9 5.5-2.2 8.5-2v-13c-3-.2-6 .1-8.5 2zM12 6.5v13"/></svg>Coran</a>
   <a href="#apprendre" data-tab="apprendre"><span class="ba" lang="ar">ب</span>Apprendre</a>
-  <a href="#explorer" data-tab="explorer"><svg viewBox="0 0 24 24"><path d="M5.5 5.5h13v13h-13zM12 2.8l9.2 9.2-9.2 9.2L2.8 12z"/></svg>Explorer</a>
+  <a href="#explorer" data-tab="explorer"><svg viewBox="0 0 24 24"><path d="M12 17.2a5.2 5.2 0 1 0 0-10.4 5.2 5.2 0 0 0 0 10.4z"/><path transform="rotate(-24 12 12)" d="M16.3 8.9C19.8 9.6 22 10.7 22 12c0 1.9-4.5 3.4-10 3.4S2 13.9 2 12c0-1.3 2.2-2.4 5.7-3.1"/></svg>Explorer</a>
   <a href="#demander" data-tab="demander"><svg viewBox="0 0 24 24"><path d="M4 5h16v11h-8l-4.5 4v-4H4zM8.5 10.5h7"/></svg>Demander</a>
 </nav>
 <dialog id="feuille" aria-label="Réglages"></dialog>
@@ -2070,21 +2077,21 @@ const astresDuCadran=()=>{const d=new Date(),v=ville(),L=[],s=soleil(d);if(s.alt
   const l=SunCalc.getMoonPosition(d,v[2],v[3]),f=SunCalc.getMoonIllumination(d).fraction;if(l.altitude/DEGRE>5&&f>.08)L.push(['lune',(l.azimuth/DEGRE+180+360)%360]);return L};
 
 const calques={};
-// Le cadran (gradué) et la rosace (seize branches, comme les étoiles des céramiques) sont dessinés une fois puis tournés
+// Le cadran (gradué) et la rosace (douze orbites entrelacées, sans étoile ni triangle) sont dessinés une fois puis tournés
 function calque(nom,S,fn){const k=nom+S;if(!calques[k]){const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');g.translate(S/2,S/2);g.scale(S/200,S/200);fn(g);calques[k]=c}return calques[k]}
 const pt=(r,a)=>[r*Math.sin(a*DEGRE),-r*Math.cos(a*DEGRE)];
 function dessinCadran(g){
-  const f=g.createRadialGradient(0,0,60,0,0,97);f.addColorStop(0,'#0f3f9a');f.addColorStop(1,'#0a2a66');g.fillStyle=f;g.beginPath();g.arc(0,0,97,0,2*Math.PI);g.moveTo(69,0);g.arc(0,0,69,0,2*Math.PI,true);g.fill();
+  const f=g.createRadialGradient(0,0,60,0,0,97);f.addColorStop(0,'#0d5a66');f.addColorStop(1,'#073540');g.fillStyle=f;g.beginPath();g.arc(0,0,97,0,2*Math.PI);g.moveTo(69,0);g.arc(0,0,69,0,2*Math.PI,true);g.fill();
   g.strokeStyle=OR;g.lineWidth=.9;for(const r of [97,69]){g.beginPath();g.arc(0,0,r,0,7);g.stroke()}
-  for(let a=0;a<360;a+=3){const gr=a%30===0,m=a%15===0;g.strokeStyle=gr?OR:m?'#9fc3f3':'#4f7cc4';g.lineWidth=gr?1.3:.7;g.beginPath();g.moveTo(...pt(96,a));g.lineTo(...pt(gr?89:m?91:93.2,a));g.stroke()}
+  for(let a=0;a<360;a+=3){const gr=a%30===0,m=a%15===0;g.strokeStyle=gr?OR:m?'#a6e2e6':'#3f8d99';g.lineWidth=gr?1.3:.7;g.beginPath();g.moveTo(...pt(96,a));g.lineTo(...pt(gr?89:m?91:93.2,a));g.stroke()}
   g.textAlign='center';g.textBaseline='middle';
-  for(let a=0;a<360;a+=30){g.save();g.rotate(a*DEGRE);const c={0:'N',90:'E',180:'S',270:'O'}[a];g.font=c?'500 15px "Reem Kufi",sans-serif':'500 6.5px "Readex Pro",sans-serif';g.fillStyle=c?'#fff':'#b9d0f2';g.fillText(c||a,0,c?-79:-81);g.restore()}
+  for(let a=0;a<360;a+=30){g.save();g.rotate(a*DEGRE);const c={0:'N',90:'E',180:'S',270:'O'}[a];g.font=c?'500 15px "Reem Kufi",sans-serif':'500 6.5px "Readex Pro",sans-serif';g.fillStyle=c?'#fff':'#c2e9ec';g.fillText(c||a,0,c?-79:-81);g.restore()}
 }
 function dessinRosace(g){
   const f=g.createRadialGradient(0,0,20,0,0,68);f.addColorStop(0,'#0d5560');f.addColorStop(1,'#072a33');g.fillStyle=f;g.beginPath();g.arc(0,0,68,0,7);g.fill();
-  for(let i=0;i<16;i++){const a=i*22.5;g.fillStyle=i%2?'#0f9d92':'#123f8c';g.beginPath();g.moveTo(...pt(66,a));g.lineTo(...pt(53,a+7));g.lineTo(...pt(41,a));g.lineTo(...pt(53,a-7));g.fill();
-    g.fillStyle='#ff6a4d';g.beginPath();g.arc(...pt(59.5,a+11.25),1.7,0,7);g.fill()}
-  g.lineJoin='round';for(const [n,r,c,w] of [[5,66,'rgba(127,240,226,.75)',.8],[6,66,'rgba(233,200,121,.7)',.7]]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(let i=0;i<=16;i++){const p=pt(r,i*n*22.5);i?g.lineTo(...p):g.moveTo(...p)}g.stroke();if(n===6){g.beginPath();for(let i=0;i<=8;i++){const p=pt(r,22.5+i*n*22.5);i?g.lineTo(...p):g.moveTo(...p)}g.stroke()}}
+  // douze orbites qui passent toutes par le centre, et une lune sur chacune
+  for(let i=0;i<12;i++){const [x,y]=pt(33,i*30);g.fillStyle=i%2?'rgba(53,214,196,.05)':'rgba(233,200,121,.045)';g.beginPath();g.arc(x,y,33,0,7);g.fill();g.strokeStyle=i%2?'rgba(127,240,226,.62)':'rgba(233,200,121,.62)';g.lineWidth=.8;g.stroke()}
+  for(let i=0;i<12;i++){g.fillStyle=i%2?'#7ff0e2':'#ffdf9d';g.beginPath();g.arc(...pt(66,i*30),i%3?1.6:2.4,0,7);g.fill()}
 }
 // o : rot (rotation du cadran), q (Qibla), face (0 à 1 : alignement), temps, astres, vif (couronne lumineuse animée)
 function dessinerBoussole(c,o){
@@ -2335,7 +2342,7 @@ ROUTES.lecon=(c,i=0,j=0)=>{const C=COURS.find(x=>x.id===c)||COURS[0];c=C.id;i=bo
    c.onpointermove=e=>{if(!p||fige)return;const q=pt(e);if(Math.hypot(q[0]-p[0],q[1]-p[1])<4)return;segment(p,q);traits[traits.length-1].push(q);p=q};c.onpointerup=c.onpointercancel=()=>{if(!p)return;p=null;juger()}};
   const finir=()=>{const id=c+'-'+i;const neuf=!etat.lecons[id];if(neuf)allumer(()=>etat.lecons[id]=Date.now());
    const n=c==='lettres'&&i<6?`lettres-${i+1}`:(()=>{const x=COURS[COURS.findIndex(y=>y.id===c)+1];return x?x.id+'-0':null})();
-   z.innerHTML=`<div class="bravo"><svg viewBox="-60 -60 120 120" aria-hidden="true"><path d="M-32-32h64v64h-64z"/><path d="M-32-32h64v64h-64z" transform="rotate(45)"/></svg><h1>Leçon terminée</h1><p class="chapo">${juste} réponse${juste>1?'s':''} juste${juste>1?'s':''} du premier coup sur ${exos}.${neuf?' Trois étoiles de plus dans ton ciel.':''}</p>${n?`<a class="plein" href="#lecon-${n}">Leçon suivante</a>`:''}<a href="#etoiles">Voir mon ciel</a></div>`;guider(['Leçon terminée.',n&&'Quand tu veux, passe à la leçon suivante.'])};
+   z.innerHTML=`<div class="bravo"><svg viewBox="-60 -60 120 120" aria-hidden="true"><path d="M0 25a25 25 0 1 0 0-50 25 25 0 0 0 0 50z"/><path transform="rotate(-24)" d="M20-15C38-11 50-6 50 0c0 9-22 16-50 16S-50 9-50 0c0-6 12-11 30-15"/></svg><h1>Leçon terminée</h1><p class="chapo">${juste} réponse${juste>1?'s':''} juste${juste>1?'s':''} du premier coup sur ${exos}.${neuf?' Trois étoiles de plus dans ton ciel.':''}</p>${n?`<a class="plein" href="#lecon-${n}">Leçon suivante</a>`:''}<a href="#etoiles">Voir mon ciel</a></div>`;guider(['Leçon terminée.',n&&'Quand tu veux, passe à la leçon suivante.'])};
   ACTIONS.suite=()=>{if(!libre)return;clearTimeout(minuteur);stopRec();k++;va()};va();
   return ()=>{const A=source();vit=false;clearTimeout(minuteur);Plume.arreter();if(c==='lettres'&&location.hash==='#apprendre')Plume.prise={i:ici,A}}}}};ONGLET.lecon='apprendre';
 </script>
@@ -6063,6 +6070,79 @@ function boutonLecture(){
 let attenteL=0;new MutationObserver(()=>{cancelAnimationFrame(attenteL);attenteL=requestAnimationFrame(boutonLecture)}).observe($('#vue'),{childList:true,subtree:true});
 document.addEventListener('click',e=>{if(!lecteurP||piste!==lecteurP.q||e.target.closest('a,button,input,summary'))return;const i=lecteurP.B.findIndex(x=>x.contains(e.target));if(i>=0)lirePage(i,lecteurP.bouton)});
 </script>
+<script>// Le fond sonore : de vrais enregistrements de la nature, très doux, que l'on allume et que l'on coupe quand on veut.
+// Ni instrument, ni mélodie, ni Coran en bruit de fond. Il se tait dès qu'une voix, une récitation, une vidéo ou le micro commence.
+// Permis : IslamQA n° 96219 (oiseaux, eau, même enregistrés). À éviter : Islamweb n° 380193 (sons travaillés pour ressembler à de la musique).
+VERSIONS_SONS['falak-nature.html']='436b81fd'; // réécrit par scripts/nature.py
+const FONDS={mer:['Les vagues','d31742169'],oiseaux:['Les oiseaux','d203088'],ruisseau:['Le ruisseau','d17370930'],pluie:['La pluie','d8856507'],nuit:['La nuit','d10676753']};
+const prefFond=()=>{const f=etat.fond??={on:false,k:'mer',v:.5};if(!FONDS[f.k])f.k='mer';return f};
+
+/* ---------- Est-ce qu'on écoute déjà autre chose ? ---------- */
+const mediasEnCours=new Set();
+{const p=HTMLMediaElement.prototype,jouer=p.play;p.play=function(){mediasEnCours.add(this);return jouer.apply(this,arguments)};
+ for(const n of ['play','volumechange'])document.addEventListener(n,e=>{if(e.target instanceof HTMLMediaElement&&!e.target.paused)mediasEnCours.add(e.target)},true)}
+function autreSon(){
+ for(const m of mediasEnCours){if(m.paused||m.ended){mediasEnCours.delete(m);continue}if(!m.muted&&m.volume>0&&m.src!==SILENCE)return true}
+ if(piste&&!piste.pause_)return true;
+ try{if(speechSynthesis.speaking&&!speechSynthesis.paused)return true}catch(e){}
+ if(Lieu.k&&etat.sonLieu)return true;
+ return route==='mouvement'||!!document.querySelector('.ecoute-o,.mj,iframe[src*="youtube"]')}
+
+/* ---------- Le son ---------- */
+const Fond={a:null,tampons:{},n:[],k:null,calme:0,niv:-1,
+ // À appeler pendant un toucher : c'est la seule façon d'obtenir du son sur iPhone
+ lancer(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+  if(!this.a){this.a=new A();this.sortie=this.a.createGain();this.sortie.gain.value=0;this.sortie.connect(this.a.destination);setInterval(()=>this.tic(),250)}
+  if(this.a.state!=='running')this.a.resume?.().catch?.(()=>{});this.tic()},
+ async lire(k){let b;
+  if(window.RESTE){await paquet('falak-nature.html');const x=SONS_V['n:'+k];if(!x)throw Error('nature');b=Uint8Array.from(atob(x),c=>c.charCodeAt(0)).buffer}
+  else{const r=await fetch('audio/nature/'+k+'.m4a');if(!r.ok)throw Error(r.status);b=await r.arrayBuffer()}
+  return new Promise((o,n)=>{const p=this.a.decodeAudioData(b,o,n);p?.catch?.(n)})},
+ tampon(k){return this.tampons[k]??=this.lire(k).catch(e=>{delete this.tampons[k];throw e})},
+ // Chaque passage se fond dans le suivant pendant cinq secondes : on n'entend jamais la boucle recommencer
+ passage(b,t){const a=this.a,s=a.createBufferSource(),g=a.createGain(),f=5,d=b.duration-.15,c=Float32Array.from({length:33},(_,i)=>Math.sin(i/32*Math.PI/2));s.buffer=b;
+  g.gain.setValueAtTime(0,t);g.gain.setValueCurveAtTime(c,t,f);g.gain.setValueCurveAtTime(c.slice().reverse(),t+d-f,f-.01);
+  s.connect(g);g.connect(this.lit);s.start(t,.05);s.stop(t+d);this.n.push(s);s.onended=()=>{this.n=this.n.filter(x=>x!==s)};this.suite=t+d-f},
+ async choisir(k){if(this.k===k)return;this.k=k;this.b=null;const vieux=this.lit,a=this.a,t=a.currentTime;
+  if(vieux){vieux.gain.setTargetAtTime(0,t,.4);for(const s of this.n)try{s.stop(t+2.5)}catch(e){}this.n=[];setTimeout(()=>vieux.disconnect(),3000)}
+  const lit=this.lit=a.createGain();lit.connect(this.sortie);
+  try{const b=await this.tampon(k);if(this.k!==k||this.lit!==lit)return;this.b=b;this.passage(b,a.currentTime+.05)}
+  catch(e){if(this.k===k){this.k=null;this.panne=Date.now();if(feuille.open&&$('.fd',feuille))bulle('Ce son n’a pas pu être chargé. Vérifie ta connexion.')}}},
+ tic(){const p=prefFond(),a=this.a;if(!a||a.state!=='running')return;
+  if(p.on&&this.k!==p.k&&!(this.panne>Date.now()-8000))this.choisir(p.k);
+  if(this.b&&a.currentTime>this.suite-1.5)this.passage(this.b,Math.max(this.suite,a.currentTime+.05));
+  const pris=autreSon();this.calme=pris?0:this.calme+.25;
+  // Il s'efface en un quart de seconde et revient sans hâte, une seconde et demie après la dernière parole
+  const v=p.on&&!pris&&(this.calme>1.5||this.niv<0)?p.v**1.5:0;
+  if(v!==this.niv){const g=this.sortie.gain;g.cancelScheduledValues(a.currentTime);g.setTargetAtTime(v,a.currentTime,v>this.niv?.9:.1);this.niv=v}},
+ cacher(oui){if(!this.a)return;if(oui)this.a.suspend();else if(prefFond().on)this.a.resume?.().catch?.(()=>{})}};
+document.addEventListener('visibilitychange',()=>Fond.cacher(document.hidden));
+// Allumé la dernière fois : il revient au premier toucher. Après un appel, l'iPhone coupe le son : le toucher suivant le relance.
+for(const n of ['touchend','click'])document.addEventListener(n,()=>{if(prefFond().on&&(!Fond.a||Fond.a.state!=='running'))Fond.lancer()},{capture:true,passive:true});
+
+/* ---------- Le bouton et la feuille ---------- */
+const I_FOND='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.6c2.4-2.7 4.7-2.7 7.1 0s4.7 2.7 7.1 0c1.6-1.8 3.2-2.4 4.8-1.8"/><path d="M2.5 16c2.4-2.7 4.7-2.7 7.1 0s4.7 2.7 7.1 0c1.6-1.8 3.2-2.4 4.8-1.8"/></svg>';
+const nomFond=()=>T_(prefFond().on?'Fond sonore, allumé':'Fond sonore, coupé');
+const marquerFond=()=>$$('[data-fond-b]').forEach(b=>{b.classList.toggle('fd-on',prefFond().on);b.setAttribute('aria-label',nomFond())});
+const boutonFond=()=>`<button class="rond-b${prefFond().on?' fd-on':''}" data-act="fond" data-fond-b aria-label="${nomFond()}">${I_FOND}</button>`;
+ACTIONS.fond=()=>{const p=prefFond();
+ feuille.innerHTML=`<header><h2>Fond sonore</h2><button class="lien" data-act="fermer">Fermer</button></header><div class="fd">
+  <label class="bascule gros"><span>Un son de la nature, tout doux</span><input type="checkbox" id="fd-on" ${p.on?'checked':''}></label>
+  <div class="fd-l" role="group" aria-label="Choisir le son">${Object.entries(FONDS).map(([k,[t,ph]])=>`<button data-act="fdson:${k}" aria-pressed="${p.on&&p.k===k}">${photo(ph,'eager')}<b>${t}</b></button>`).join('')}</div>
+  <label for="fd-v">Volume du fond</label><input type="range" id="fd-v" min="10" max="100" value="${Math.round(p.v*100)}">
+  <p class="petit">Il se tait dès qu’une voix, une récitation ou une vidéo commence, puis revient doucement.</p>
+  <details><summary>Pourquoi ces sons ?</summary><p>Le chant des oiseaux et l’eau qui coule sont permis, même enregistrés : ils ne suivent pas la règle des instruments.</p><p>Il n’y a donc ici ni instrument, ni son arrangé pour ressembler à de la musique.</p><p>Le Coran n’est jamais mis en bruit de fond : quand il est récité, on l’écoute en silence.</p>
+  <p class="petit"><a href="https://islamqa.info/en/answers/96219" target="_blank" rel="noopener">IslamQA, n° 96219</a> · <a href="https://www.islamweb.net/en/fatwa/380193/processed-sounds-that-resemble-music" target="_blank" rel="noopener">Islamweb, n° 380193</a> · <span>Coran 7:204</span></p></details></div>`;
+ const peindre=()=>{$('#fd-on').checked=p.on;$$('[data-act^="fdson"]',feuille).forEach(b=>b.setAttribute('aria-pressed',p.on&&b.dataset.act==='fdson:'+p.k));marquerFond();garder()};
+ ACTIONS.fdson=(b,k)=>{p.on=!(p.on&&p.k===k);p.k=k;Fond.lancer();peindre()};
+ $('#fd-on').onchange=e=>{p.on=e.target.checked;Fond.lancer();peindre()};
+ $('#fd-v').oninput=e=>{p.v=+e.target.value/100;if(p.on)Fond.tic();else{p.on=true;Fond.lancer()}peindre()};
+ if(!feuille.open)feuille.showModal()};
+{const avant=ROUTES.ciel;ROUTES.ciel=(...a)=>{const r=avant(...a);r.html=r.html.replace('<span class="paire">',m=>m+boutonFond());return r}}
+// Les auteurs des enregistrements, avec ceux des photos
+{const avant=ROUTES.photos,L=[['Les vagues','Luftrum','https://freesound.org/people/Luftrum/sounds/48412/','CC BY'],['Les oiseaux','kvgarlic','https://freesound.org/people/kvgarlic/sounds/156826/','CC0'],['Le ruisseau','gluckose','https://freesound.org/people/gluckose/sounds/333987/','CC0'],['La pluie','alex36917','https://freesound.org/people/alex36917/sounds/524605/','CC BY'],['La nuit','Lisa Redfern','https://soundbible.com/2083-Crickets-Chirping-At-Night.html','domaine public'],['La nuit','felix.blume','https://freesound.org/people/felix.blume/sounds/217506/','CC0']];
+ if(avant)ROUTES.photos=(...a)=>{const r=avant(...a),i=r.html.lastIndexOf('</section>');r.html=r.html.slice(0,i)+`<h2>Les sons de la nature</h2><div class="petit">${L.map(([t,n,u,l])=>`<p><span>${t}</span> · <a href="${u}" target="_blank" rel="noopener">${n}</a>, ${l}</p>`).join('')}<p>Enregistrements raccourcis et adoucis pour Falak.</p></div>`+r.html.slice(i);return r}}
+</script>
 <script>// Langues de Falak : français (texte d'origine), anglais, haoussa.
 // Le code de l'application reste en français. Ce fichier, chargé juste avant demarrage.js, remplace ce qui s'affiche
 // d'après langue-en.html ou langue-ha.html, téléchargé seulement quand la langue est choisie.
@@ -6186,7 +6266,8 @@ if(LG!=='fr'){
 
  /* ---------- Mise en route ---------- */
  // Textes ajoutés après langue-ha.html, déjà notés dans source/ecrans.ha.txt : à retirer d'ici quand ce fichier sera refait
- const AJOUTS_HA={"Tourne-toi vers la gauche": "Ku juya zuwa hagu", "Tourne-toi vers la droite": "Ku juya zuwa dama", "Montre-moi": "Nuna mini", "Dos droit": "Baya a miƙe", "C'est ça. Comme le « b » français. Un point dessous.": "Haka ne. Kamar «b» ta Hausa. Ɗigo ɗaya a ƙasa."};
+ const AJOUTS_HA={"Tourne-toi vers la gauche": "Ku juya zuwa hagu", "Tourne-toi vers la droite": "Ku juya zuwa dama", "Montre-moi": "Nuna mini", "Dos droit": "Baya a miƙe", "C'est ça. Comme le « b » français. Un point dessous.": "Haka ne. Kamar «b» ta Hausa. Ɗigo ɗaya a ƙasa.",
+ "Fond sonore": "Sautin yanayi", "Fond sonore, allumé": "Sautin yanayi, a kunne", "Fond sonore, coupé": "Sautin yanayi, a kashe", "Un son de la nature, tout doux": "Sautin yanayi na gaske, a hankali", "Choisir le son": "Zaɓi sauti", "Les vagues": "Raƙuman ruwa", "Les oiseaux": "Tsuntsaye", "Le ruisseau": "Rafi", "La pluie": "Ruwan sama", "La nuit": "Dare", "Volume du fond": "Ƙarar sautin yanayi", "Il se tait dès qu’une voix, une récitation ou une vidéo commence, puis revient doucement.": "Yana yin shiru da zarar murya, karatu ko bidiyo ya fara, sannan ya dawo a hankali.", "Pourquoi ces sons ?": "Me ya sa waɗannan sautuka?", "Le chant des oiseaux et l’eau qui coule sont permis, même enregistrés : ils ne suivent pas la règle des instruments.": "Kukan tsuntsaye da sautin ruwa mai gudana halal ne, ko da an naɗe su: ba su shiga hukuncin kayan kiɗa ba.", "Il n’y a donc ici ni instrument, ni son arrangé pour ressembler à de la musique.": "Saboda haka babu kayan kiɗa a nan, kuma babu sautin da aka gyara domin ya yi kama da kiɗa.", "Le Coran n’est jamais mis en bruit de fond : quand il est récité, on l’écoute en silence.": "Ba a taɓa saka Alƙur’ani a matsayin sautin baya ba: idan ana karanta shi, ana sauraro a yi shiru.", "Ce son n’a pas pu être chargé. Vérifie ta connexion.": "An kasa sauke wannan sauti. Duba haɗin intanet ɗinka.", "Les sons de la nature": "Sautukan yanayi"};
  window.LANGUE_PRETE=lireLangue(`langue-${LG}.html`).then(async t=>{const d=donneesLangue(t);CORAN_LG=d.coran;if(LG==='ha')Object.assign(d.textes,AJOUTS_HA);Traduire.charge(d);demanderLg(d);
   if(CORAN)CORAN.liste.forEach((v,i)=>{if(CORAN_LG[i])v[3]=CORAN_LG[i]});
   parcours(document.body);guet.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
